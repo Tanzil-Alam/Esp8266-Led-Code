@@ -1,0 +1,7 @@
+Name,Value,Description
+ESP8266 Development Board,NodeMCU 1.0 (ESP-12E),"Main microcontroller using pins D2, D3, D5, D6, D7, and D8"
+LED,5mm Standard (~20mA),6x indicator LEDs for the animations
+Resistor,"220 Ohm - 330 Ohm, 1/4W","6x current-limiting resistors, one per LED"
+Breadboard,400 or 830 tie-point,Solderless board for mounting LEDs and resistors
+Jumper Wires,Male-to-Male / Male-to-Female,Connects ESP8266 pins and GND to the breadboard
+USB Data Cable,Micro-USB (data capable),Powers the board and uploads code from the Arduino IDE
