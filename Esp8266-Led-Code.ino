@@ -24,7 +24,7 @@ void loop() {
 
   if (now - lastModeSwitch >= switchIntervalMs) {
     lastModeSwitch = now;
-    mode = (mode + 1) % 3;
+    mode = (mode + 1) % 4;
     indexPos = 0;
     direction = 1;
     lastStep = now;
@@ -49,7 +49,7 @@ void loop() {
         digitalWrite(ledPins[i], ledState ? HIGH : LOW);
       }
     }
-  } else {
+  } else if (mode == 2) {
     if (now - lastStep >= blinkIntervalMs) {
       lastStep = now;
       digitalWrite(ledPins[indexPos], LOW);
@@ -58,6 +58,16 @@ void loop() {
         direction = -direction;
       }
       digitalWrite(ledPins[indexPos], HIGH);
+    }
+  } else {
+    if (now - lastStep >= blinkIntervalMs) {
+      lastStep = now;
+      ledState = !ledState;
+
+      for (int i = 0; i < numPins; i++) {
+        bool turnOn = (i % 2 == 0) ? ledState : !ledState;
+        digitalWrite(ledPins[i], turnOn ? HIGH : LOW);
+      }
     }
   }
 }
