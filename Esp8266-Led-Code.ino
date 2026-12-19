@@ -1,4 +1,4 @@
-const int ledPins[] = {D1, D2, D3, D5, D6, D7, D8};
+const int ledPins[] = {D2, D3, D5, D6, D7, D8};
 const int numPins = sizeof(ledPins) / sizeof(ledPins[0]);
 
 const unsigned long blinkIntervalMs = 100;
@@ -24,7 +24,7 @@ void loop() {
 
   if (now - lastModeSwitch >= switchIntervalMs) {
     lastModeSwitch = now;
-    mode = (mode + 1) % 4;
+    mode = (mode + 1) % 5;
     indexPos = 0;
     direction = 1;
     lastStep = now;
@@ -59,14 +59,26 @@ void loop() {
       }
       digitalWrite(ledPins[indexPos], HIGH);
     }
-  } else {
+  } else if (mode == 3) {
     if (now - lastStep >= blinkIntervalMs) {
       lastStep = now;
       ledState = !ledState;
-
       for (int i = 0; i < numPins; i++) {
         bool turnOn = (i % 2 == 0) ? ledState : !ledState;
         digitalWrite(ledPins[i], turnOn ? HIGH : LOW);
+      }
+    }
+  } else {
+    if (now - lastStep >= blinkIntervalMs) {
+      lastStep = now;
+      if (indexPos < numPins) {
+        digitalWrite(ledPins[indexPos], HIGH);
+        indexPos++;
+      } else {
+        for (int i = 0; i < numPins; i++) {
+          digitalWrite(ledPins[i], LOW);
+        }
+        indexPos = 0;
       }
     }
   }
