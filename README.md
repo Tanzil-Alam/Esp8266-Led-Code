@@ -25,7 +25,7 @@ This Arduino C++ project drives six LEDs connected to an ESP8266 microcontroller
 
 ## Opening and Flashing the Code
 
-1. Clone or download the `Esp8266-Led-Code` repository and open `Esp8266-Led-Code.ino` in the Arduino IDE.
+1. Clone or download the `Esp8266-Led-Code` repository and open `firmware/Esp8266-Led-Code/Esp8266-Led-Code.ino` in the Arduino IDE.
 2. Install the ESP8266 board package if you have not already, then select your board (for example, NodeMCU 1.0 / ESP-12E Module) and the matching `COM` port.
 3. Click **Verify** to confirm there are no compile errors, then click **Upload** to flash the sketch.
 
